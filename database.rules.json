@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomId": {
+        ".read": "$roomId.matches(/^[0-9]{4}$/)",
+        ".write": "$roomId.matches(/^[0-9]{4}$/)"
+      }
+    }
+  }
+}

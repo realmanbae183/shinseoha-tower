@@ -1,0 +1,8 @@
+{
+  "appId": "com.shinseoha.tower3d",
+  "appName": "신서하 게임즈 3D",
+  "webDir": "docs",
+  "server": {
+    "androidScheme": "https"
+  }
+}
