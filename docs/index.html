@@ -1275,6 +1275,7 @@
     let renderer = null, scene = null, camera = null, G = null;
     const TOWER_HALF = 11, FLOOR_DY = 2.05, GRAVITY = -26.5, JUMP_VEL = 13.4, BOUNCE_VEL = 19.6, MOVE_SPD = 8.4;
 
+    const AI_VILLAIN_REST = { easy: 0.55, normal: 0.3, hard: 0.12 }; // 솔로 주인공 모드: AI 악당이 발판마다 쉬는 시간(초)
     const AI_HERO_REST = { easy: 0.7, normal: 0.5, hard: 0.35 }; // 솔로 악당 모드: AI 주인공이 발판마다 쉬는 시간(초)
 
     const input = { joyX: 0, joyY: 0, keyW: false, keyS: false, keyA: false, keyD: false, keyQ: false, keyE: false, jumpPressed: false, camYaw: 0, camPitch: 0.34 };
@@ -1447,6 +1448,7 @@
           mesh: villainMesh, x: -5.5, y: 0.1, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0,
           onGround: false, coyote: 0, jumpBuf: 0, headStart: 2.4,
           stunTimer: 0, cryTimer: 0, knockVx: 0, knockVz: 0, trapJail: null,
+          aiFloorTarget: 1, aiWait: 0, aiPlan: 'climb',
         },
         particles: [],
       };
@@ -1569,6 +1571,7 @@
       v.knockVz = kz;
       v.vy = byDoor ? 12 : 8.5;
       v.stunTimer = byDoor ? 2.2 : 1.6;
+      v.stunFollow = v.stunTimer - 0.6;
       v.cryTimer = 2.4;
       v.mesh.userData.tears.visible = true;
       G.knockbackCount++;
@@ -1689,7 +1692,9 @@
       const st = NET.remoteState;
       if (!st) return;
       const k = Math.min(1, dt * 12), x0 = ent.x, z0 = ent.z;
-      ent.x += (st.x - ent.x) * k; ent.y += (st.y - ent.y) * k; ent.z += (st.z - ent.z) * k;
+      const gx = st.x - ent.x, gy = st.y - ent.y, gz = st.z - ent.z;
+      const g = Math.min(k, 36 * dt / (Math.hypot(gx, gy, gz) || 1));
+      ent.x += gx * g; ent.y += gy * g; ent.z += gz * g;
       let dy = (st.yaw || 0) - ent.yaw;
       dy = Math.atan2(Math.sin(dy), Math.cos(dy));
       ent.yaw += dy * k;
@@ -1732,6 +1737,68 @@
       G.camFrac += (free - G.camFrac) * Math.min(1, dt * (free < G.camFrac ? 12 : 4));
       camera.position.set(me.x + (x - me.x) * G.camFrac + shk, hy + (y - hy) * G.camFrac + shk, me.z + (z - me.z) * G.camFrac);
       camera.lookAt(me.x, hy, me.z);
+    }
+
+    // AI가 바로 위 발판으로 점프해 올라간다 (주인공/악당 공용, 사람과 같은 물리)
+    function aiClimb(e, dt, speed, rest, aim = null) {
+      if (e.onGround || e.vy > BOUNCE_VEL - 0.3) {
+        const t = Math.min(G.totalFloors, Math.round(e.y / FLOOR_DY) + 1);
+        if (t !== e.aiFloorTarget) { e.aiFloorTarget = t; e.aiWait = rest * (0.6 + Math.random() * 0.8); }
+      }
+      if (e.onGround && e.aiWait > 0) e.aiWait -= dt;
+      const nextPl = G.platforms.find(pl => pl.floor === e.aiFloorTarget), goal = aim || nextPl;
+      let dx = goal.x - e.x, dz = goal.z - e.z, d = Math.hypot(dx, dz) || 1;
+      const ready = e.onGround && e.aiWait <= 0 && (d < 5.2 || nextPl.type === 'summit');
+      let walk = !e.onGround || ready || (e.y < 0.5 && d >= 5.2);
+      if (!walk && e.y > 0.5) { // 기다리는 동안 발판 가운데로 자리를 잡는다
+        const cur = G.platforms.find(pl => pl.floor === e.aiFloorTarget - 1);
+        dx = cur.x - e.x; dz = cur.z - e.z; d = Math.hypot(dx, dz) || 1; walk = d > 0.3;
+      }
+      const spd = walk ? Math.min(speed, d * 8) : 0;
+      applyCharacterPhysics(e, dt, (dx / d) * spd, (dz / d) * spd, ready);
+    }
+
+    // AI 악당: 날거나 순간이동하지 않고 계단을 밟아서 쫓아온다
+    function aiChase(v, h, dt) {
+      const speed = Math.min(MOVE_SPD, Math.max(5.6, G.cfg.aiSpeed));
+      const hFloor = Math.round(h.y / FLOOR_DY);
+      if (h.onGround || h.vy > BOUNCE_VEL - 1) h.floorNow = hFloor;
+      const target = Math.min(h.floorNow || 0, hFloor);
+      const jail = h.inJail && h.inJail.locked && !h.inJail.trap ? h.inJail : null;
+      const inward = jail ? 1 - 2.9 / Math.hypot(jail.x, jail.z) : 1;
+      const aim = jail ? { x: jail.x * inward, z: jail.z * inward } : h; // 잠긴 감옥이면 문 앞에서 기다린다
+
+      if (v.onGround || v.vy > BOUNCE_VEL - 0.3) {
+        const my = Math.round(v.y / FLOOR_DY);
+        v.aiPlan = my < target ? 'climb' : my > target ? 'drop' : 'chase';
+        v.aiFrom = my;
+        v.aiDropTo = my - 1;
+        if (my === G.totalFloors) { // 정상 근처 튕기는 발판을 밟으면 다시 올라오므로, 피해서 조금 더 아래로 뛰어내린다
+          const bouncy = f => G.platforms.find(pl => pl.floor === f).type === 'bounce';
+          v.aiDropTo = my - 4;
+          while (bouncy(v.aiDropTo) || bouncy(v.aiDropTo + 1)) v.aiDropTo--;
+        }
+      }
+      if (v.aiPlan === 'climb') {
+        const rest = target - v.y / FLOOR_DY > 7 ? 0 : AI_VILLAIN_REST[G.mode]; // 많이 뒤처지면 쉬지 않고 올라온다
+        aiClimb(v, dt, speed, rest, jail && v.aiFloorTarget === jail.floor ? aim : null);
+        return;
+      }
+      let goal = aim;
+      if (v.aiPlan === 'drop') {
+        goal = G.platforms.find(pl => pl.floor === v.aiDropTo) || aim;
+        const cur = G.platforms.find(pl => pl.floor === v.aiFrom);
+        // 발판 끝을 확실히 벗어날 때까지 걸어간 다음, 떨어지면서 아래 발판에 맞춘다
+        if (cur && v.y > cur.y - 0.6) {
+          const ox = goal.x - cur.x, oz = goal.z - cur.z;
+          const far = Math.max(1.5, (cur.w / 2 + 1) / Math.max(Math.abs(ox), Math.abs(oz)));
+          goal = { x: cur.x + ox * far, z: cur.z + oz * far };
+        }
+      }
+      const dx = goal.x - v.x, dz = goal.z - v.z, d = Math.hypot(dx, dz) || 1;
+      const spd = d > 0.15 ? Math.min(speed, d * 8) : 0;
+      const jump = v.aiPlan === 'chase' && !jail && v.onGround && h.y - v.y > 1 && d < 3;
+      applyCharacterPhysics(v, dt, (dx / d) * spd, (dz / d) * spd, jump);
     }
 
     function updateGame3D(dt) {
@@ -1816,25 +1883,7 @@
         h.mesh.userData.heldDanmuji.visible = h.hasDanmuji;
       } else {
         // Solo AI Hero climbs the spiral tower!
-        // 지금 밟은 층의 바로 위 발판을 노린다 (떨어지면 그 자리에서 다시 올라감)
-        if (h.onGround || h.vy > JUMP_VEL + 1) {
-          const t = Math.min(G.totalFloors, Math.round(h.y / FLOOR_DY) + 1);
-          if (t !== h.aiFloorTarget) {
-            h.aiFloorTarget = t;
-            h.aiWait = AI_HERO_REST[G.mode] * (0.6 + Math.random() * 0.8);
-          }
-        }
-        if (h.onGround && h.aiWait > 0) h.aiWait -= dt;
-        const nextPl = G.platforms.find(pl => pl.floor === h.aiFloorTarget);
-        let dx = nextPl.x - h.x, dz = nextPl.z - h.z, d = Math.hypot(dx, dz) || 1;
-        const ready = h.onGround && h.aiWait <= 0 && (d < 5.2 || nextPl.type === 'summit');
-        let walk = !h.onGround || ready || (h.y < 0.5 && d >= 5.2);
-        if (!walk && h.y > 0.5) { // 기다리는 동안 발판 가운데로 자리를 잡는다
-          const cur = G.platforms.find(pl => pl.floor === h.aiFloorTarget - 1);
-          dx = cur.x - h.x; dz = cur.z - h.z; d = Math.hypot(dx, dz) || 1; walk = d > 0.3;
-        }
-        const aiSpd = walk ? Math.min(Math.max(5.2, G.cfg.aiSpeed), d * 8) : 0;
-        applyCharacterPhysics(h, dt, (dx/d)*aiSpd, (dz/d)*aiSpd, ready);
+        aiClimb(h, dt, Math.max(5.2, G.cfg.aiSpeed), AI_HERO_REST[G.mode]);
       }
 
       // Check Hero inside a Jail
@@ -1935,10 +1984,13 @@
       }
       if (v.stunTimer > 0) {
         v.stunTimer -= dt;
+        if (G.online && G.role === 'hero' && NET.remoteState && v.stunTimer < v.stunFollow) followRemote(v, dt);
+        else {
         // Knockback flight & fall down the tower!
         applyCharacterPhysics(v, dt, v.knockVx, v.knockVz, false);
         const drag = Math.pow(0.92, dt * 60); // 화면 주사율(60/120Hz)과 상관없이 같은 거리
         v.knockVx *= drag; v.knockVz *= drag;
+        }
       } else if (isTrapped(v) && !(G.online && G.role === 'hero')) {
         const mine = G.role === 'villain';
         applyCharacterPhysics(v, dt, mine ? localMoveX : 0, mine ? localMoveZ : 0, false);
@@ -1957,29 +2009,9 @@
       } else if (G.online) {
         followRemote(v, dt);
       } else {
-        // Solo AI Villain chases Hero (blocked by locked jail!)
-        if (v.headStart > 0) {
-          v.headStart -= dt;
-        } else if (h.inJail && h.inJail.locked && !h.inJail.trap) {
-          // Wait outside locked steel bars
-          const j = h.inJail;
-          const ang = Math.atan2(-j.z, -j.x);
-          const wx = j.x + Math.cos(ang) * 3.3, wz = j.z + Math.sin(ang) * 3.3;
-          v.x += (wx - v.x) * Math.min(1, dt * 3);
-          v.z += (wz - v.z) * Math.min(1, dt * 3);
-          v.y += (j.y + 0.3 - v.y) * Math.min(1, dt * 3);
-          v.mesh.position.set(v.x, v.y, v.z); v.mesh.lookAt(h.x, v.y, h.z);
-        } else {
-          const dx = h.x - v.x, dy = (h.y + 0.2) - v.y, dz = h.z - v.z;
-          const dist = Math.hypot(dx, dy, dz) || 1;
-          let spd = G.cfg.aiSpeed;
-          if (h.y - v.y > 14) spd *= 1.35;
-          v.x += (dx / dist) * spd * dt;
-          v.y += (dy / dist) * spd * dt;
-          v.z += (dz / dist) * spd * dt;
-          v.mesh.position.set(v.x, v.y + Math.sin(G.time * 6) * 0.16, v.z);
-          v.mesh.lookAt(h.x, v.y, h.z);
-        }
+        // Solo AI Villain: 사람과 똑같이 걷고 점프한다
+        if (v.headStart > 0) { v.headStart -= dt; applyCharacterPhysics(v, dt, 0, 0, false); }
+        else aiChase(v, h, dt);
       }
 
       // WIN / LOSS CHECKS
