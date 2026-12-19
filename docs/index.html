@@ -222,7 +222,7 @@
             <span class="px-2.5 py-0.5 rounded-full bg-rose-500/25 text-rose-200 text-xs font-bold">80단계 3D 타워</span>
           </div>
           <h3 class="font-title text-2xl text-rose-300">어려운 모드</h3>
-          <p class="text-xs sm:text-sm text-rose-100/85 leading-relaxed">초장거리 3D 타워 + 사라지는 네온 발판! 한 번의 실수도 용납 않는 스릴 추격전.</p>
+          <p class="text-xs sm:text-sm text-rose-100/85 leading-relaxed">초장거리 3D 타워 + 좁고 움직이는 발판! 한 번의 실수도 용납 않는 스릴 추격전.</p>
           <div class="mt-auto pt-1.5 text-xs font-bold text-rose-300">선택하기 →</div>
         </button>
       </div>
@@ -390,7 +390,7 @@
 
     <div id="actionWrap" class="fixed bottom-5 z-20 flex items-end gap-2.5">
       <!-- Jail Door Lock Button (appears near/inside Jail for Hero) -->
-      <button id="btnLockJail" type="button" class="hidden roblox-action-btn w-16 h-16 bg-emerald-500/85 border-emerald-200 text-slate-950" aria-label="감옥 문 잠그기">
+      <button id="btnLockJail" type="button" class="hidden roblox-action-btn w-20 h-20 bg-emerald-500/85 border-emerald-200 text-slate-950" aria-label="감옥 문 잠그기">
         <span class="text-xl leading-none">🔒</span>
         <span id="btnLockLabel" class="text-[10px] font-black mt-0.5">문 잠금</span>
       </button>
@@ -411,7 +411,7 @@
     </div>
 
     <div id="keyHint" class="fixed bottom-1.5 left-1/2 -translate-x-1/2 z-10 text-[10px] sm:text-[11px] text-white/75 bg-slate-950/60 px-3 py-0.5 rounded-full pointer-events-none whitespace-nowrap">
-      조이스틱/WASD 이동 · 드래그 시점 회전 · 점프(Space) · 문잠금(G) · 통단무지(F)
+      조이스틱/WASD 이동 · 드래그 시점 회전 · 점프(Space) · 감옥 문(G) · 통단무지(F)
     </div>
   </div>
 
@@ -432,7 +432,7 @@
           <div id="statTime" class="text-sm font-bold text-cyan-300">0:00</div>
         </div>
         <div class="p-1.5 rounded-xl bg-white/5">
-          <div class="text-slate-400">단무지 넉백</div>
+          <div class="text-slate-400">날려버림</div>
           <div id="statKnocks" class="text-sm font-bold text-yellow-300">0회</div>
         </div>
         <div class="p-1.5 rounded-xl bg-white/5">
@@ -465,9 +465,9 @@
     const MOMEOKNYA_ANGRY_IMG = 'data:image/jpeg;base64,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';
 
     const MODES = {
-      easy: { name: '쉬운 모드', floors: 40, platSize: 4.6, moveChance: 0.08, blinkChance: 0.0, bounceChance: 0.12, aiSpeed: 4.6, badgeClass: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200' },
-      normal: { name: '보통 모드', floors: 60, platSize: 3.8, moveChance: 0.2, blinkChance: 0.08, bounceChance: 0.12, aiSpeed: 5.5, badgeClass: 'bg-amber-500/20 border-amber-400/40 text-amber-200' },
-      hard: { name: '어려운 모드', floors: 80, platSize: 3.3, moveChance: 0.28, blinkChance: 0.14, bounceChance: 0.14, aiSpeed: 6.4, badgeClass: 'bg-rose-500/20 border-rose-400/40 text-rose-200' },
+      easy: { name: '쉬운 모드', floors: 40, platSize: 4.6, moveChance: 0.08, bounceChance: 0.12, aiSpeed: 4.6, badgeClass: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200' },
+      normal: { name: '보통 모드', floors: 60, platSize: 3.8, moveChance: 0.2, bounceChance: 0.12, aiSpeed: 5.5, badgeClass: 'bg-amber-500/20 border-amber-400/40 text-amber-200' },
+      hard: { name: '어려운 모드', floors: 80, platSize: 3.3, moveChance: 0.28, bounceChance: 0.14, aiSpeed: 6.4, badgeClass: 'bg-rose-500/20 border-rose-400/40 text-rose-200' },
     };
 
     const ZONES = [
@@ -763,7 +763,10 @@
       if (!G || G.state !== 'playing') return;
       if (ev.type === 'JAIL_LOCK') {
         const j = G.jails.find(x => x.id === ev.jailId);
-        if (j) lockJailDoor(j, false);
+        if (j) lockJailDoor(j, false, !!ev.trap);
+      } else if (ev.type === 'JAIL_OPEN') {
+        const j = G.jails.find(x => x.id === ev.jailId);
+        if (j && j.locked) openJailDoor(j);
       } else if (ev.type === 'PICKUP') {
         const ds = G.danmujiSpawns[ev.idx];
         if (ds) { ds.active = false; ds.mesh.visible = false; ds.respawnTimer = 18.0; SFX.pickup(); }
@@ -771,7 +774,7 @@
       } else if (ev.type === 'SWING') {
         G.hero.swingTimer = 0.26; SFX.whack();
       } else if (ev.type === 'KNOCKBACK') {
-        applyVillainKnockback(ev.kx || 0, ev.kz || 0, false);
+        applyVillainKnockback(ev.kx || 0, ev.kz || 0, false, !!ev.byDoor);
       } else if (ev.type === 'VILLAIN_WIN') {
         finishMatch('villain', '악당 뭐먹냐가 주인공을 단번에 붙잡았습니다!');
       } else if (ev.type === 'HERO_WIN') {
@@ -1191,7 +1194,7 @@
         document.getElementById('previewCharName').textContent = info.name;
         document.getElementById('previewRoleBadge').textContent = '주인공 도망자';
         document.getElementById('previewRoleBadge').className = 'px-2.5 py-0.5 rounded-full bg-yellow-400/20 text-yellow-200 text-xs font-bold';
-        document.getElementById('roleRuleDesc').innerHTML = '타워 중간 <strong>3D 통단무지</strong>를 주워 <strong>10초 안에</strong> 뭐먹냐를 때리면 멀리 튕겨 떨어집니다! 위급할 땐 <strong>감옥 문을 잠그세요(6초)</strong>.';
+        document.getElementById('roleRuleDesc').innerHTML = '타워 중간 <strong>3D 통단무지</strong>를 주워 <strong>10초 안에</strong> 뭐먹냐를 때리면 멀리 튕겨 떨어집니다! 감옥에서는 <strong>문을 잠갔다가 밀쳐서</strong> 뭐먹냐를 날리거나, 안에 <strong>가둘 수</strong> 있어요.';
       }
     }
 
@@ -1227,7 +1230,8 @@
       const totalMs = 5000, start = performance.now();
       const bar = document.getElementById('splashBar'), cd = document.getElementById('splashCountdown'), tipEl = document.getElementById('splashTip');
       const tips = [
-        '팁: 감옥에 들어가 문을 잠그면 6초 동안 뭐먹냐를 막을 수 있어요!',
+        '팁: 감옥 문을 잠그고 기다리다가, 뭐먹냐가 오면 문을 밀쳐 날려버리세요!',
+        '팁: 뭐먹냐가 감옥 안에 들어오면 밖에서 문을 잠가 가둘 수 있어요!',
         '팁: 타워 중간의 3D 통단무지는 10초 동안만 손에 쥘 수 있어요!',
         '팁: 통단무지로 뭐먹냐를 때리면 멀리 튕겨 아래로 떨어집니다!',
       ];
@@ -1345,7 +1349,7 @@
           const jailObj = createLockableJail3D(jailCount);
           jailObj.position.set(px, y, pz); jailObj.lookAt(0, y, 0); scene.add(jailObj);
           platforms.push({ mesh: platMesh, x: px, y, z: pz, w: jSize, d: jSize, type: 'jail_base', floor: f, solid: true });
-          jails.push({ id: jailCount, x: px, y, z: pz, radius: 1.9, floor: f, mesh: jailObj, locked: false, lockTimer: 0, cooldown: 0, visited: false });
+          jails.push({ id: jailCount, x: px, y, z: pz, radius: 1.9, floor: f, mesh: jailObj, locked: false, trap: false, lockTimer: 0, cooldown: 0, visited: false });
           continue;
         }
 
@@ -1353,14 +1357,12 @@
         let type = 'normal';
         if (f > 3 && r < cfg.bounceChance) type = 'bounce';
         else if (f > 5 && r < cfg.bounceChance + cfg.moveChance) type = 'moving';
-        else if (f > 10 && r < cfg.bounceChance + cfg.moveChance + cfg.blinkChance) type = 'blink';
         else if (zIdx === 1 && f % 2 === 0) type = 'sphere';
 
         const w = cfg.platSize, d = cfg.platSize;
         let col = ZONES[zIdx].plat;
         if (type === 'bounce') col = 0x22d3ee;
         else if (type === 'moving') col = 0xf472b6;
-        else if (type === 'blink') col = 0xe879f9;
 
         let mesh;
         if (type === 'sphere') {
@@ -1368,7 +1370,7 @@
           mesh.scale.set(1, 0.55, 1); mesh.position.set(px, y - w * 0.28, pz);
         } else {
           mesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.7, d), new THREE.MeshStandardMaterial({
-            map: createStudTexture(col, 2, 2), transparent: type === 'blink', opacity: 1.0,
+            map: createStudTexture(col, 2, 2),
             emissive: type === 'bounce' ? 0x06b6d4 : 0x000000, emissiveIntensity: type === 'bounce' ? 0.35 : 0
           }));
           mesh.position.set(px, y - 0.35, pz);
@@ -1393,12 +1395,11 @@
       // Rainbow Bridge Summit (Goal!)
       const summitMesh = new THREE.Mesh(new THREE.BoxGeometry(19, 1.0, 19), new THREE.MeshStandardMaterial({ map: createStudTexture(0xf8fafc, 6, 3) }));
       summitMesh.position.set(0, summitY - 0.5, 0); scene.add(summitMesh);
-      platforms.push({ mesh: summitMesh, x: 0, y: summitY, z: 0, w: 19, d: 19, type: 'summit', floor: totalFloors, solid: true, extras: [] });
-      const summitExtras = platforms[platforms.length - 1].extras;
+      platforms.push({ mesh: summitMesh, x: 0, y: summitY, z: 0, w: 19, d: 19, type: 'summit', floor: totalFloors, solid: true });
 
       [0xf43f5e, 0xfb923c, 0xfacc15, 0x4ade80, 0x22d3ee, 0x3b82f6, 0xd946ef].forEach((rc, i) => {
         const pad = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.14, 15), new THREE.MeshStandardMaterial({ color: rc, emissive: rc, emissiveIntensity: 0.45 }));
-        pad.position.set(-7.5 + i * 2.5, summitY + 0.07, 0); scene.add(pad); summitExtras.push(pad);
+        pad.position.set(-7.5 + i * 2.5, summitY + 0.07, 0); scene.add(pad);
       });
 
       // Goal Flag / Beacon at center of Rainbow Summit
@@ -1430,7 +1431,7 @@
       input.camYaw = Math.PI; input.camPitch = 0.34; input.jumpPressed = false; // 첫 발판 쪽을 바라보며 시작
 
       G = {
-        mode: selectedMode, cfg, charInfo, role: selectedRole, online: !!online, countdown: -1,
+        mode: selectedMode, cfg, charInfo, role: selectedRole, online: !!online, countdown: -1, camOff: 0, camFrac: 1,
         platforms: built.platforms, jails: built.jails, danmujiSpawns: built.danmujiSpawns,
         summitY: built.summitY, totalFloors: built.totalFloors, slashRing,
         state: 'playing', time: 0, startTime: performance.now(), shake: 0, toastTimer: 0,
@@ -1445,7 +1446,7 @@
         villain: {
           mesh: villainMesh, x: -5.5, y: 0.1, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0,
           onGround: false, coyote: 0, jumpBuf: 0, headStart: 2.4,
-          stunTimer: 0, cryTimer: 0, knockVx: 0, knockVz: 0,
+          stunTimer: 0, cryTimer: 0, knockVx: 0, knockVz: 0, trapJail: null,
         },
         particles: [],
       };
@@ -1489,33 +1490,94 @@
       }
     }
 
-    function lockJailDoor(j, broadcast = true) {
-      if (!j || j.locked || (broadcast && j.cooldown > 0)) return;
-      j.locked = true;
-      j.lockTimer = 6.0;
-      G.jailsLockedCount++;
+    const JAIL_LOCK_SEC = 6, JAIL_COOLDOWN = 12, SHOVE_RANGE = 6.5;
+    const isTrapped = v => !!(v.trapJail && v.trapJail.locked && v.trapJail.trap);
+
+    // trap=false: 주인공이 안에서 잠금 / trap=true: 악당을 안에 가둠
+    function lockJailDoor(j, broadcast = true, trap = false) {
+      if (!j || (broadcast && (j.locked || j.cooldown > 0))) return;
+      j.locked = true; j.trap = trap; j.lockTimer = JAIL_LOCK_SEC; j.cooldown = 0;
       SFX.lock();
-      j.mesh.userData.lockMat.color.setHex(0x34d399);
+      j.mesh.userData.lockMat.color.setHex(trap ? 0xf43f5e : 0x34d399);
       j.mesh.userData.padMat.opacity = 0.45;
-      showToast(`🔒 감옥(${j.id}/5) 문 잠금 완료! 6초 동안 안전합니다!`, 2.2);
-      if (broadcast) sendNetEvent('JAIL_LOCK', { jailId: j.id });
+      G.jailsLockedCount++;
+      if (trap) {
+        G.villain.trapJail = j;
+        G.shake = 0.3;
+        showToast(G.role === 'hero' ? '⛓️ 뭐먹냐를 가뒀다! 6초 안에 도망가세요!' : '⛓️ 감옥에 갇혔어요! 6초 뒤에 문이 열려요!', 2.6);
+      } else {
+        showToast(G.role === 'hero' ? '🔒 문 잠금! 뭐먹냐가 오면 문을 밀쳐 날려버리세요!' : '🔒 주인공이 문을 잠갔어요! 문 앞에 서 있으면 날아가요!', 2.6);
+      }
+      if (broadcast) sendNetEvent('JAIL_LOCK', { jailId: j.id, trap });
     }
 
-    function applyVillainKnockback(kx, kz, broadcast = true) {
+    function openJailDoor(j) {
+      j.locked = false; j.trap = false; j.lockTimer = 0; j.cooldown = JAIL_COOLDOWN;
+      j.mesh.userData.lockMat.color.setHex(0xfacc15);
+      j.mesh.userData.padMat.opacity = 0.22;
+      SFX.unlock();
+    }
+
+    // 문을 확 열어젖힌다. 문 근처에 악당이 있으면 멀리 날아간다.
+    function shoveJailDoor(j) {
+      if (!j || !j.locked) return;
+      const v = G.villain, wasTrap = j.trap;
+      openJailDoor(j);
+      sendNetEvent('JAIL_OPEN', { jailId: j.id });
+      let dx = v.x - j.x, dz = v.z - j.z, d = Math.hypot(dx, dz);
+      if (!wasTrap && d < SHOVE_RANGE && Math.abs(v.y - j.y) < 5) {
+        // 벽 쪽이면 벽에 막히므로 타워 가운데(뻥 뚫린 곳)로 날린다
+        if (d < 0.5 || Math.hypot(v.x, v.z) > Math.hypot(j.x, j.z)) { dx = -j.x; dz = -j.z; d = Math.hypot(dx, dz) || 1; }
+        applyVillainKnockback((dx / d) * 34, (dz / d) * 34, true, true);
+      } else {
+        showToast('🔓 감옥 문이 열렸습니다!', 1.6);
+      }
+    }
+
+    // 지금 감옥 버튼을 누르면 할 수 있는 일: 'lock' | 'shove' | 'trap' | null
+    function jailActionNow() {
+      if (!G || G.state !== 'playing' || G.role !== 'hero') return null;
+      const h = G.hero, v = G.villain;
+      if (h.inJail) {
+        const j = h.inJail;
+        if (j.locked) return (!j.trap && j.lockTimer < JAIL_LOCK_SEC - 0.5) ? { type: 'shove', j } : null;
+        return j.cooldown <= 0 ? { type: 'lock', j } : null;
+      }
+      if (v.stunTimer > 0) return null;
+      const j = G.jails.find(x => !x.locked && x.cooldown <= 0 && Math.hypot(v.x - x.x, v.z - x.z) < 2.3 && Math.abs(v.y - x.y) < 2.5
+        && Math.hypot(h.x - x.x, h.z - x.z) < 9 && Math.abs(h.y - x.y) < 6);
+      return j ? { type: 'trap', j } : null;
+    }
+    function doJailAction() {
+      const act = jailActionNow();
+      if (!act) return;
+      if (act.type === 'shove') shoveJailDoor(act.j);
+      else lockJailDoor(act.j, true, act.type === 'trap');
+    }
+
+    // 잠긴 감옥 안의 캐릭터는 창살 밖으로 못 나간다
+    function keepInsideJail(ent, j) {
+      const dx = ent.x - j.x, dz = ent.z - j.z, d = Math.hypot(dx, dz), max = 0.95;
+      if (d > max) { ent.x = j.x + dx / d * max; ent.z = j.z + dz / d * max; }
+      if (ent.y < j.y || ent.y > j.y + 2) { ent.y = j.y; ent.vy = 0; }
+      ent.mesh.position.set(ent.x, ent.y, ent.z);
+    }
+
+    function applyVillainKnockback(kx, kz, broadcast = true, byDoor = false) {
       const v = G.villain;
       v.knockVx = kx;
       v.knockVz = kz;
-      v.vy = 8.5;
-      v.stunTimer = 1.6;
-      v.cryTimer = 2.2;
+      v.vy = byDoor ? 12 : 8.5;
+      v.stunTimer = byDoor ? 2.2 : 1.6;
+      v.cryTimer = 2.4;
       v.mesh.userData.tears.visible = true;
       G.knockbackCount++;
       G.shake = 0.55;
       SFX.whack();
       setTimeout(() => SFX.cry(), 180);
-      spawn3DParticles(v.x, v.y + 1.0, v.z, 0xfacc15, 16, true);
-      showToast('💥 통단무지 강타!! 뭐먹냐가 멀리 튕겨 떨어집니다!!', 2.4);
-      if (broadcast) sendNetEvent('KNOCKBACK', { kx, kz });
+      spawn3DParticles(v.x, v.y + 1.0, v.z, byDoor ? 0xcbd5e1 : 0xfacc15, 16, !byDoor);
+      showToast(byDoor ? '🚪💥 문짝 강타!! 뭐먹냐가 날아갑니다!!' : '💥 통단무지 강타!! 뭐먹냐가 멀리 튕겨 떨어집니다!!', 2.4);
+      if (broadcast) sendNetEvent('KNOCKBACK', { kx, kz, byDoor });
     }
 
     function triggerDanmujiSwing() {
@@ -1638,27 +1700,38 @@
       ent.mesh.userData.footR.position.z = 0.06 - walk * 0.45;
     }
 
-    // 카메라와 캐릭터 사이를 가리는 발판은 반투명하게 만든다
-    function fadeBlockingPlatforms(me, dt) {
-      const fx = me.x, fy = me.y + 1.3, fz = me.z, c = camera.position, steps = 14, m = 0.5;
-      for (const pl of G.platforms) {
-        if (pl.type === 'ground') continue;
-        let hit = false;
-        for (let i = 1; i <= steps && !hit; i++) {
-          const t = i / steps, x = fx + (c.x - fx) * t, y = fy + (c.y - fy) * t, z = fz + (c.z - fz) * t;
-          hit = y < pl.y + m && y > pl.y - 0.8 - m && Math.abs(x - pl.x) < pl.w / 2 + m && Math.abs(z - pl.z) < pl.d / 2 + m;
-        }
-        const was = pl.fade === undefined ? 1 : pl.fade;
-        pl.fade = was + ((hit ? 0.18 : 1) - was) * Math.min(1, dt * 12);
-        if (pl.fade > 0.99) pl.fade = 1;
-        const mat = pl.mesh.material, base = pl.type === 'blink' ? mat.opacity : 1;
-        if (pl.fade < 1 || was < 1) {
-          mat.transparent = pl.fade < 1 || pl.type === 'blink';
-          mat.depthWrite = pl.fade === 1;
-          mat.opacity = Math.min(base, pl.fade);
-          (pl.extras || []).forEach(o => { Object.assign(o.material, { transparent: mat.transparent, depthWrite: mat.depthWrite, opacity: mat.opacity }); });
+    // 카메라에서 캐릭터까지 발판에 막히지 않는 비율 (1이면 완전히 보임)
+    function clearFraction(fx, fy, fz, tx, ty, tz) {
+      const steps = 14, m = 0.4;
+      for (let i = 2; i <= steps; i++) {
+        const t = i / steps, x = fx + (tx - fx) * t, y = fy + (ty - fy) * t, z = fz + (tz - fz) * t;
+        for (const pl of G.platforms) {
+          if (y < pl.y + m && y > pl.y - 1 - m && Math.abs(x - pl.x) < pl.w / 2 + m && Math.abs(z - pl.z) < pl.d / 2 + m) return (i - 1) / steps;
         }
       }
+      return 1;
+    }
+
+    // 발판이 캐릭터를 가리면 카메라 높이를 바꾸고, 그래도 안 되면 조금 당긴다
+    function placeCamera(me, dt, shk) {
+      const dist = 9.2, clim = TOWER_HALF - 0.7, hy = me.y + 1.3;
+      const at = pitch => {
+        const x = Math.max(-clim, Math.min(clim, me.x + Math.sin(input.camYaw) * Math.cos(pitch) * dist));
+        const z = Math.max(-clim, Math.min(clim, me.z + Math.cos(input.camYaw) * Math.cos(pitch) * dist));
+        return [x, me.y + 1.8 + Math.sin(pitch) * dist, z];
+      };
+      let best = 0, bestFree = -1;
+      for (const off of [0, -0.25, 0.3, -0.45, 0.6]) {
+        const free = clearFraction(me.x, hy, me.z, ...at(input.camPitch + off));
+        if (free > bestFree + 0.01) { best = off; bestFree = free; }
+        if (free === 1) break;
+      }
+      G.camOff += (best - G.camOff) * Math.min(1, dt * 5);
+      const [x, y, z] = at(input.camPitch + G.camOff);
+      const free = Math.max(0.42, clearFraction(me.x, hy, me.z, x, y, z));
+      G.camFrac += (free - G.camFrac) * Math.min(1, dt * (free < G.camFrac ? 12 : 4));
+      camera.position.set(me.x + (x - me.x) * G.camFrac + shk, hy + (y - hy) * G.camFrac + shk, me.z + (z - me.z) * G.camFrac);
+      camera.lookAt(me.x, hy, me.z);
     }
 
     function updateGame3D(dt) {
@@ -1680,7 +1753,7 @@
       if (input.keyQ) input.camYaw += 2.1 * dt;
       if (input.keyE) input.camYaw -= 2.1 * dt;
 
-      // Update moving & blinking platforms
+      // Update moving platforms
       for (const pl of G.platforms) {
         if (pl.type === 'moving') {
           const px0 = pl.x, pz0 = pl.z;
@@ -1689,11 +1762,6 @@
           pl.dx = pl.x - px0; pl.dz = pl.z - pz0;
           pl.mesh.position.x = pl.x; pl.mesh.position.z = pl.z;
         } else { pl.dx = 0; pl.dz = 0; }
-        if (pl.type === 'blink') {
-          const cyc = (G.time + pl.phase) % 3.8;
-          pl.solid = cyc < 2.6; pl.mesh.visible = pl.solid;
-          if (pl.solid) pl.mesh.material.opacity = cyc > 2.0 ? (0.4 + 0.5 * Math.sin(G.time * 28)) : 1.0;
-        }
       }
 
       // Animate 3D Lockable Jail Doors
@@ -1703,11 +1771,8 @@
           j.lockTimer -= dt;
           activeLockedJail = j;
           if (j.lockTimer <= 0) {
-            j.locked = false; j.cooldown = 4.0;
-            j.mesh.userData.lockMat.color.setHex(0xfacc15);
-            j.mesh.userData.padMat.opacity = 0.22;
-            SFX.unlock();
-            showToast(`🔓 감옥(${j.id}/5) 문 잠금이 풀렸습니다!`, 1.8);
+            // 시간이 다 되면 문이 저절로 확 열리며, 앞에서 기다리던 악당도 날아간다
+            if (!G.online || G.role === 'hero') shoveJailDoor(j); else openJailDoor(j);
           }
         } else if (j.cooldown > 0) {
           j.cooldown = Math.max(0, j.cooldown - dt);
@@ -1738,11 +1803,13 @@
       input.jumpPressed = false;
 
       const h = G.hero, v = G.villain;
+      const lockedIn = h.inJail && h.inJail.locked && !h.inJail.trap ? h.inJail : null;
       const isJudge = !G.online || G.role === 'hero';
 
       // Update Hero (Local Player OR Remote Online Player OR AI Runner)
       if (G.role === 'hero') {
-        applyCharacterPhysics(h, dt, localMoveX, localMoveZ, wantJump);
+        applyCharacterPhysics(h, dt, localMoveX, localMoveZ, wantJump && !lockedIn);
+        if (lockedIn) keepInsideJail(h, lockedIn);
       } else if (G.online) {
         followRemote(h, dt);
         h.hasDanmuji = !!(NET.remoteState && NET.remoteState.dm);
@@ -1754,15 +1821,13 @@
           const t = Math.min(G.totalFloors, Math.round(h.y / FLOOR_DY) + 1);
           if (t !== h.aiFloorTarget) {
             h.aiFloorTarget = t;
-            const on = G.platforms.find(pl => pl.floor === t - 1);
-            h.aiWait = on.type === 'blink' ? 0 : AI_HERO_REST[G.mode] * (0.6 + Math.random() * 0.8);
+            h.aiWait = AI_HERO_REST[G.mode] * (0.6 + Math.random() * 0.8);
           }
         }
         if (h.onGround && h.aiWait > 0) h.aiWait -= dt;
         const nextPl = G.platforms.find(pl => pl.floor === h.aiFloorTarget);
         let dx = nextPl.x - h.x, dz = nextPl.z - h.z, d = Math.hypot(dx, dz) || 1;
-        const steady = nextPl.type !== 'blink' || (G.time + nextPl.phase + 0.75) % 3.8 < 2.2; // 도착할 때 켜져 있을 발판만
-        const ready = h.onGround && h.aiWait <= 0 && steady && (d < 5.2 || nextPl.type === 'summit');
+        const ready = h.onGround && h.aiWait <= 0 && (d < 5.2 || nextPl.type === 'summit');
         let walk = !h.onGround || ready || (h.y < 0.5 && d >= 5.2);
         if (!walk && h.y > 0.5) { // 기다리는 동안 발판 가운데로 자리를 잡는다
           const cur = G.platforms.find(pl => pl.floor === h.aiFloorTarget - 1);
@@ -1784,10 +1849,13 @@
 
       // Show Lock Button for Hero when inside a Jail
       const btnLock = document.getElementById('btnLockJail');
-      if (G.role === 'hero' && h.inJail && !h.inJail.locked && h.inJail.cooldown <= 0) {
-        btnLock.classList.remove('hidden');
-      } else {
-        btnLock.classList.add('hidden');
+      const act = jailActionNow();
+      btnLock.classList.toggle('hidden', !act);
+      if (act && btnLock.dataset.act !== act.type) {
+        btnLock.dataset.act = act.type;
+        const [icon, label] = { lock: ['🔒', '문 잠금'], shove: ['💥', '문 밀치기'], trap: ['⛓️', '가두기!'] }[act.type];
+        btnLock.firstElementChild.textContent = icon;
+        document.getElementById('btnLockLabel').textContent = label;
       }
 
       // Mid-Tower 3D 통단무지 Pickups (10-Second Expiration!)
@@ -1871,13 +1939,18 @@
         applyCharacterPhysics(v, dt, v.knockVx, v.knockVz, false);
         const drag = Math.pow(0.92, dt * 60); // 화면 주사율(60/120Hz)과 상관없이 같은 거리
         v.knockVx *= drag; v.knockVz *= drag;
+      } else if (isTrapped(v) && !(G.online && G.role === 'hero')) {
+        const mine = G.role === 'villain';
+        applyCharacterPhysics(v, dt, mine ? localMoveX : 0, mine ? localMoveZ : 0, false);
+        keepInsideJail(v, v.trapJail);
       } else if (G.role === 'villain') {
         // Prevent Villain from entering any LOCKED Jail
         let mx = localMoveX, mz = localMoveZ;
         for (const j of G.jails) {
           if (j.locked && Math.abs(v.y - j.y) < 3.0) {
             const nx = v.x + mx * dt, nz = v.z + mz * dt;
-            if (Math.hypot(nx - j.x, nz - j.z) < j.radius + 0.8) { mx = 0; mz = 0; }
+            const nd = Math.hypot(nx - j.x, nz - j.z);
+            if (nd < j.radius + 0.8 && nd < Math.hypot(v.x - j.x, v.z - j.z)) { mx = 0; mz = 0; }
           }
         }
         applyCharacterPhysics(v, dt, mx, mz, wantJump);
@@ -1887,7 +1960,7 @@
         // Solo AI Villain chases Hero (blocked by locked jail!)
         if (v.headStart > 0) {
           v.headStart -= dt;
-        } else if (h.inJail && h.inJail.locked) {
+        } else if (h.inJail && h.inJail.locked && !h.inJail.trap) {
           // Wait outside locked steel bars
           const j = h.inJail;
           const ang = Math.atan2(-j.z, -j.x);
@@ -1918,7 +1991,7 @@
       }
 
       // 2) Villain catches Hero ONCE (when Hero not behind locked jail door & Villain not stunned) -> Villain Wins Immediately!
-      const heroSafeInLockedJail = !!(h.inJail && h.inJail.locked);
+      const heroSafeInLockedJail = isTrapped(v) || !!(h.inJail && h.inJail.locked);
       if (isJudge && !waiting && !heroSafeInLockedJail && v.stunTimer <= 0 && h.swingTimer <= 0) {
         const catchDist = Math.hypot(v.x - h.x, (v.y - h.y) * 0.85, v.z - h.z);
         if (catchDist < 1.35) {
@@ -1943,13 +2016,7 @@
       scene.background.lerp(new THREE.Color(ZONES[zIdx].bg), dt * 2);
       scene.fog.color.copy(scene.background);
 
-      const camDist = 9.2, clim = TOWER_HALF - 0.7, shk = G.shake > 0 ? (Math.random() - 0.5) * G.shake : 0;
-      const cx = me.x + Math.sin(input.camYaw) * Math.cos(input.camPitch) * camDist;
-      const cz = me.z + Math.cos(input.camYaw) * Math.cos(input.camPitch) * camDist;
-      const cy = me.y + 1.8 + Math.sin(input.camPitch) * camDist;
-      camera.position.set(Math.max(-clim, Math.min(clim, cx)) + shk, cy + shk, Math.max(-clim, Math.min(clim, cz)));
-      camera.lookAt(me.x, me.y + 1.3, me.z);
-      fadeBlockingPlatforms(me, dt);
+      placeCamera(me, dt, G.shake > 0 ? (Math.random() - 0.5) * G.shake : 0);
 
       // Update HUD meters
       document.getElementById('hudFloor').textContent = String(Math.max(0, Math.min(G.totalFloors, Math.round(me.y / FLOOR_DY))));
@@ -1999,7 +2066,7 @@
     document.getElementById('btnAttack').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); unlockAudio(); triggerDanmujiSwing(); });
     document.getElementById('btnLockJail').addEventListener('pointerdown', (e) => {
       e.preventDefault(); e.stopPropagation(); unlockAudio();
-      if (G && G.hero.inJail) lockJailDoor(G.hero.inJail, true);
+      doJailAction();
     });
 
     window.addEventListener('keydown', (e) => {
@@ -2013,7 +2080,7 @@
       if (e.code === 'KeyE') input.keyE = true;
       if (e.code === 'Space') { input.jumpPressed = true; e.preventDefault(); }
       if (e.code === 'KeyF') triggerDanmujiSwing();
-      if (e.code === 'KeyG' && G && G.role === 'hero' && G.hero.inJail) lockJailDoor(G.hero.inJail, true);
+      if (e.code === 'KeyG' && !e.repeat) doJailAction();
     });
     window.addEventListener('keyup', (e) => {
       if (e.code === 'KeyW' || e.code === 'ArrowUp') input.keyW = false;
